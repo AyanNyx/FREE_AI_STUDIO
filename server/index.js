@@ -122,7 +122,7 @@ app.post("/api/generate", upload.single("image"), async (req, res) => {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distPath = path.resolve(__dirname, "../dist");
 app.use(express.static(distPath));
-app.get("*", (req, res, next) => {
+app.use((req, res, next) => {
   if (req.path.startsWith("/api/")) return next();
   res.sendFile(path.join(distPath, "index.html"), error => error && next(error));
 });
