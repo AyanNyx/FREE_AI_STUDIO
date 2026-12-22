@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: free-ai-studio
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: TRIPO_API_KEY
+        sync: false
+      - key: TRIPO_MODEL
+        value: v3.5-20261108
+      - key: TRIPO_FACE_LIMIT
+        value: "50000"
