@@ -18,7 +18,7 @@ const upload = multer({
 app.use(cors({ origin: process.env.CORS_ORIGIN || true }));
 app.use(express.json({ limit: "2mb" }));
 
-const API = "https://openapi.tripo3d.com/v3";
+const API = "https://openapi.tripo3d.ai/v3";
 const apiKey = () => process.env.TRIPO_API_KEY || "";
 const configured = () => Boolean(apiKey());
 
